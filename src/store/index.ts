@@ -330,6 +330,7 @@ export const useStore = create<AppState & StoreActions>()(
         const resetStack = knowledgeStack.map((p) => ({
           ...p,
           currentSessionTime: 0,
+          status: p.status === 'mastered' ? p.status : ('pending' as KnowledgeStatus),
         }))
 
         set({
